@@ -1,7 +1,8 @@
 package com.construmoveis.backend.mapper;
 
 import com.construmoveis.backend.dto.FuncionarioRequestDTO;
-import com.construmoveis.backend.dto.FuncionarioResponseDTO;
+import com.construmoveis.backend.dto.funcionario.*;
+import com.construmoveis.backend.dto.funcionario.FuncionarioResponseDTO;
 import com.construmoveis.backend.entity.Funcionario;
 
 import java.util.ArrayList;
