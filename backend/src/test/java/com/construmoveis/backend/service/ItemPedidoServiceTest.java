@@ -55,7 +55,7 @@ class ItemPedidoServiceTest {
         request.setQuantidade(2);
 
         pedido = new Pedido();
-        pedido.setId(Long.valueOf(ID_PEDIDO));
+        pedido.setId(ID_PEDIDO);
 
         peca = new Peca();
         peca.setId(ID_PECA);

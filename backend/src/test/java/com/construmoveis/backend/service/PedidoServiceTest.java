@@ -42,7 +42,7 @@ class PedidoServiceTest {
     private PedidoService pedidoService;
 
     private static final Integer ID_PEDIDO = 1;
-    private static final Long ID_CLIENTE = 5L;
+    private static final Integer ID_CLIENTE = 5;
     private static final Integer ID_FUNCIONARIO = 10;
 
     private PedidoRequest request;
@@ -61,7 +61,7 @@ class PedidoServiceTest {
         funcionario.setId(ID_FUNCIONARIO);
 
         pedido = new Pedido();
-        pedido.setId(Long.valueOf(ID_PEDIDO));
+        pedido.setId(ID_PEDIDO);
         pedido.setCliente(cliente);
         pedido.setFuncionario(funcionario);
     }

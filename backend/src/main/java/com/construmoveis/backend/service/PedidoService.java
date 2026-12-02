@@ -46,12 +46,11 @@ public class PedidoService {
     @Transactional
     public PedidoResponse cadastrar(
             PedidoRequest dto,
-            Long idCliente,
+            Integer idCliente,
             Integer idFuncionario
     ) {
 
-        Optional<Cliente> clienteOptional =
-                clienteRepository.findById(idCliente);
+        Optional<Cliente> clienteOptional = clienteRepository.findById(idCliente);
 
         if (clienteOptional.isEmpty()) {
             throw new ClienteNaoExisteException();
@@ -100,7 +99,7 @@ public class PedidoService {
     public PedidoResponse atualizar(
             Integer id,
             PedidoRequest dto,
-            Long idCliente,
+            Integer idCliente,
             Integer idFuncionario
     ) {
 
