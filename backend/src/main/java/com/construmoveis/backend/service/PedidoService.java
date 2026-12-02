@@ -10,7 +10,7 @@ import com.construmoveis.backend.entity.Funcionario;
 import com.construmoveis.backend.exception.FuncionarioNaoExiste;
 import com.construmoveis.backend.exception.PedidoNaoExisteException;
 import com.construmoveis.backend.exception.ClienteNaoExisteException;
-import com.construmoveis.backend.exception.FuncionarioNaoExisteException;
+
 
 import com.construmoveis.backend.mapper.PedidoMapper;
 
@@ -50,8 +50,7 @@ public class PedidoService {
             Integer idFuncionario
     ) {
 
-        Optional<Cliente> clienteOptional =
-                clienteRepository.findById(idCliente);
+        Optional<Cliente> clienteOptional = clienteRepository.findById(idCliente);
 
         if (clienteOptional.isEmpty()) {
             throw new ClienteNaoExisteException();
@@ -63,7 +62,7 @@ public class PedidoService {
                 funcionarioRepository.findById(idFuncionario);
 
         if (funcionarioOptional.isEmpty()) {
-            throw new FuncionarioNaoExisteException();
+            throw new FuncionarioNaoExiste();
         }
 
         Funcionario funcionario = funcionarioOptional.get();

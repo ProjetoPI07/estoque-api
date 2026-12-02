@@ -33,14 +33,14 @@ public class ClienteController {
 
     @PutMapping("/{id}")
     public ResponseEntity<ClienteResponseDTO> atualizar(
-            @PathVariable Long id,
+            @PathVariable Integer id,
             @RequestBody @Valid ClienteRequestDTO clienteReq) {
         ClienteResponseDTO clienteAtualizado = clienteService.atualizar(id, clienteReq);
         return ResponseEntity.ok(clienteAtualizado);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> excluir(@PathVariable Long id) {
+    public ResponseEntity<Void> excluir(@PathVariable Integer id) {
         clienteService.excluir(id);
         return ResponseEntity.noContent().build();
     }
