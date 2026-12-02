@@ -28,7 +28,6 @@ import java.util.List;
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
-
 public class SecurityConfiguracao {
     @Autowired
     private AutenticacaoService autenticacaoService;
@@ -67,6 +66,7 @@ public class SecurityConfiguracao {
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(URLS_PERMITIDAS).permitAll()
+                        .requestMatchers(HttpMethod.POST, "/funcionarios").permitAll()
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(handling -> handling

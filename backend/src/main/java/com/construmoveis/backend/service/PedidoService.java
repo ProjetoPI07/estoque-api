@@ -41,7 +41,6 @@ public class PedidoService {
         this.funcionarioRepository = funcionarioRepository;
     }
 
-    // Cadastrar pedido
     @Transactional
     public PedidoResponse cadastrar(
             PedidoRequest dto,
@@ -49,8 +48,7 @@ public class PedidoService {
             Integer idFuncionario
     ) {
 
-        Optional<Cliente> clienteOptional =
-                clienteRepository.findById(idCliente);
+        Optional<Cliente> clienteOptional = clienteRepository.findById(idCliente);
 
         if (clienteOptional.isEmpty()) {
             throw new ClienteNaoExisteException();

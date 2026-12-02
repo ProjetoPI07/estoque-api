@@ -1,24 +1,26 @@
 package com.construmoveis.backend.service;
+
 import com.construmoveis.backend.dto.movhistorico.MovimentacaoEstoqueRequestDTO;
 import com.construmoveis.backend.dto.movhistorico.MovimentacaoEstoqueResponseDTO;
 import com.construmoveis.backend.entity.Estoque;
 import com.construmoveis.backend.entity.MovimentacaoEstoque;
 import com.construmoveis.backend.entity.Peca;
+import com.construmoveis.backend.entity.TipoMovimentacao;
 import com.construmoveis.backend.exception.EstoqueInsuficienteException;
 import com.construmoveis.backend.exception.EstoqueNaoEncontradoException;
 import com.construmoveis.backend.exception.PecaNaoExisteException;
 import com.construmoveis.backend.exception.TipoMovimentacaoInvalidoException;
 import com.construmoveis.backend.mapper.MovimentacaoEstoqueMapper;
+import com.construmoveis.backend.observer.EstoqueEvento;
+import com.construmoveis.backend.observer.EstoqueNotificado;
 import com.construmoveis.backend.repository.EstoqueRepository;
 import com.construmoveis.backend.repository.MovimentacaoEstoqueRepository;
 import com.construmoveis.backend.repository.PecaRepository;
-
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.Locale;
-import java.util.Optional;
 
 @Service
 public class MovimentacaoEstoqueService {
@@ -26,69 +28,57 @@ public class MovimentacaoEstoqueService {
     private final PecaRepository pecaRepository;
     private final EstoqueRepository estoqueRepository;
     private final MovimentacaoEstoqueRepository movimentacaoEstoqueRepository;
+    private final EstoqueNotificado estoqueNotificado;
 
     public MovimentacaoEstoqueService(
             PecaRepository pecaRepository,
             EstoqueRepository estoqueRepository,
-            MovimentacaoEstoqueRepository movimentacaoEstoqueRepository
+            MovimentacaoEstoqueRepository movimentacaoEstoqueRepository,
+            EstoqueNotificado estoqueNotificado
     ) {
         this.pecaRepository = pecaRepository;
         this.estoqueRepository = estoqueRepository;
         this.movimentacaoEstoqueRepository = movimentacaoEstoqueRepository;
+        this.estoqueNotificado = estoqueNotificado;
     }
 
     @Transactional
-    public MovimentacaoEstoqueResponseDTO registrar(
-            MovimentacaoEstoqueRequestDTO dto
-    ) {
+    public MovimentacaoEstoqueResponseDTO registrar(MovimentacaoEstoqueRequestDTO dto) {
+        Peca peca = pecaRepository.findById(dto.getPecaId())
+                .orElseThrow(PecaNaoExisteException::new);
 
-        Optional<Peca> pecaOptional =
-                pecaRepository.findById(dto.getPecaId());
-
-        if (pecaOptional.isEmpty()) {
-            throw new PecaNaoExisteException();
-        }
-
-        Peca peca = pecaOptional.get();
-
-        String tipo = dto.getTipo().toUpperCase(Locale.ROOT);
-
-        if (!tipo.equals("ENTRADA") && !tipo.equals("SAIDA")) {
+        String tipoStr = dto.getTipo().toUpperCase(Locale.ROOT);
+        if (!tipoStr.equals("ENTRADA") && !tipoStr.equals("SAIDA")) {
             throw new TipoMovimentacaoInvalidoException();
         }
 
-        Optional<Estoque> estoqueOptional =
-                estoqueRepository.findByPeca_Id(peca.getId());
+        Estoque estoque = estoqueRepository.findByPecaId(peca.getId())
+                .orElseThrow(EstoqueNaoEncontradoException::new);
 
-        if (estoqueOptional.isEmpty()) {
-            throw new EstoqueNaoEncontradoException();
-        }
+        int quantidadeAnterior = estoque.getQuantidade();
+        int quantidadeAtual;
 
-        Estoque estoque = estoqueOptional.get();
-
-        if (tipo.equals("ENTRADA")) {
-            estoque.setQuantidade(
-                    estoque.getQuantidade() + dto.getQuantidade()
-            );
-
+        if (tipoStr.equals("ENTRADA")) {
+            quantidadeAtual = quantidadeAnterior + dto.getQuantidade();
         } else {
-            if (estoque.getQuantidade() < dto.getQuantidade()) {
+            if (quantidadeAnterior < dto.getQuantidade()) {
                 throw new EstoqueInsuficienteException();
             }
-            estoque.setQuantidade(
-                    estoque.getQuantidade() - dto.getQuantidade()
-            );
+            quantidadeAtual = quantidadeAnterior - dto.getQuantidade();
         }
 
-        estoqueRepository.save(estoque);
-        MovimentacaoEstoque movimentacao =
-                MovimentacaoEstoqueMapper.toEntity(dto, peca);
+        estoque.setQuantidade(quantidadeAtual);
+        Estoque estoqueSalvo = estoqueRepository.save(estoque);
 
-        movimentacao.setTipo(tipo);
+        MovimentacaoEstoque movimentacao = MovimentacaoEstoqueMapper.toEntity(dto, peca);
+        movimentacao.setTipo(TipoMovimentacao.valueOf(tipoStr));
         movimentacao.setDataMovimentacao(LocalDateTime.now());
 
-        MovimentacaoEstoque movimentacaoSalva =
-                movimentacaoEstoqueRepository.save(movimentacao);
+        MovimentacaoEstoque movimentacaoSalva = movimentacaoEstoqueRepository.save(movimentacao);
+
+        estoqueNotificado.notificar(
+                new EstoqueEvento(estoqueSalvo, quantidadeAnterior, quantidadeAtual, null, tipoStr)
+        );
 
         return MovimentacaoEstoqueMapper.toResponse(movimentacaoSalva);
     }

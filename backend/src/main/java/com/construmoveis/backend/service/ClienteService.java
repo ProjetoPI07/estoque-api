@@ -36,7 +36,7 @@ public class ClienteService {
         return ClienteMapper.toResponseDto(clienteSalvo);
     }
 
-    public ClienteResponseDTO atualizar(Long id, ClienteRequestDTO dto) {
+    public ClienteResponseDTO atualizar(Integer id, ClienteRequestDTO dto) {
         if (!clienteRepository.existsById(id)) {
             throw new ClienteNaoEncontradoException("Cliente não encontrado");
         }
@@ -52,7 +52,7 @@ public class ClienteService {
         return ClienteMapper.toResponseDto(clienteAtualizado);
     }
 
-    public void excluir(Long id) {
+    public void excluir(Integer id) {
         if (!clienteRepository.existsById(id)) {
             throw new ClienteNaoEncontradoException("Cliente não encontrado para deletar");
         }
