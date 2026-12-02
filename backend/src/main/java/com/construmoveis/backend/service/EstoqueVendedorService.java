@@ -67,7 +67,7 @@ public class EstoqueVendedorService {
 
         Peca peca = pecaOptional.get();
 
-        Optional<Estoque> estoqueOptional = estoqueRepository.findByPeca_Id(peca.getId());
+        Optional<Estoque> estoqueOptional = estoqueRepository.findByPecaId(peca.getId());
 
         if (estoqueOptional.isEmpty()) {
             throw new EstoqueNaoEncontradoException();
@@ -81,7 +81,7 @@ public class EstoqueVendedorService {
 
         Optional<EstoqueVendedor> estoqueVendedorOptional =
                 estoqueVendedorRepository
-                        .findByFuncionario_IdAndPeca_Id(
+                        .findByFuncionarioIdAndPecaId(
                                 funcionario.getId(),
                                 peca.getId()
                         );
@@ -114,7 +114,7 @@ public class EstoqueVendedorService {
     ) {
 
         List<EstoqueVendedor> estoques =
-                estoqueVendedorRepository.findByFuncionario_Id(funcionarioId);
+                estoqueVendedorRepository.findByFuncionarioId(funcionarioId);
         List<EstoqueVendedorResponse> respostas = new ArrayList<>();
         for (EstoqueVendedor estoque : estoques) {
             respostas.add(

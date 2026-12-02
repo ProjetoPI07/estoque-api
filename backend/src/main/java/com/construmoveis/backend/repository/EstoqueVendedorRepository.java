@@ -9,10 +9,6 @@ import java.util.Optional;
 public interface EstoqueVendedorRepository
         extends JpaRepository<EstoqueVendedor, Integer> {
 
-    Optional<EstoqueVendedor> findByFuncionario_IdAndPeca_Id(
-            Integer funcionarioId,
-            Integer pecaId
-    );
-
-    List<EstoqueVendedor> findByFuncionario_Id(Integer funcionarioId);
+    Optional<EstoqueVendedor> findByFuncionarioIdAndPecaId(Integer funcionarioId, Integer pecaId);
+    List<EstoqueVendedor> findByFuncionarioId(Integer funcionarioId);
 }

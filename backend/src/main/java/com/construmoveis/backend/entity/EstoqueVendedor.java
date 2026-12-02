@@ -7,7 +7,7 @@ import jakarta.persistence.*;
         name = "estoque_vendedor",
         uniqueConstraints = {
                 @UniqueConstraint(
-                        columnNames = {"fk_idFuncionario", "fk_idPeca"}
+                        columnNames = {"fk_id_funcionario", "fk_id_peca"}
                 )
         }
 )
@@ -19,11 +19,11 @@ public class EstoqueVendedor {
     private Integer id;
 
     @ManyToOne
-    @JoinColumn(name = "fk_idFuncionario")
+    @JoinColumn(name = "fk_id_funcionario")
     private Funcionario funcionario;
 
     @ManyToOne
-    @JoinColumn(name = "fk_idPeca")
+    @JoinColumn(name = "fk_id_peca")
     private Peca peca;
 
     private Integer quantidade;
@@ -31,8 +31,7 @@ public class EstoqueVendedor {
     public EstoqueVendedor() {
     }
 
-    public EstoqueVendedor(Integer id, Funcionario funcionario, Peca peca, Integer quantidade) {
-        this.id = id;
+    public EstoqueVendedor(Funcionario funcionario, Peca peca, Integer quantidade) {
         this.funcionario = funcionario;
         this.peca = peca;
         this.quantidade = quantidade;

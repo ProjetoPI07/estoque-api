@@ -13,15 +13,16 @@ public class MovimentacaoEstoque {
     private Integer id;
 
     @ManyToOne
-    @JoinColumn(name = "fk_idFuncionario")
+    @JoinColumn(name = "fk_id_funcionario")
     private Funcionario funcionario;
 
     @ManyToOne
-    @JoinColumn(name = "fk_idPeca")
+    @JoinColumn(name = "fk_id_peca")
     private Peca peca;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "tipo_movimentacao")
-    private String tipo;
+    private TipoMovimentacao tipo;
 
     private Integer quantidade;
 
@@ -31,13 +32,12 @@ public class MovimentacaoEstoque {
     public MovimentacaoEstoque() {
     }
 
-    public MovimentacaoEstoque(Integer id, Funcionario funcionario, Peca peca, String tipo, Integer quantidade, LocalDateTime dataMovimentacao) {
-        this.id = id;
+    public MovimentacaoEstoque(Funcionario funcionario, Peca peca, TipoMovimentacao tipo, Integer quantidade) {
         this.funcionario = funcionario;
         this.peca = peca;
         this.tipo = tipo;
         this.quantidade = quantidade;
-        this.dataMovimentacao = dataMovimentacao;
+        this.dataMovimentacao = LocalDateTime.now();
     }
 
     public Integer getId() {
@@ -64,11 +64,11 @@ public class MovimentacaoEstoque {
         this.peca = peca;
     }
 
-    public String getTipo() {
+    public TipoMovimentacao getTipo() {
         return tipo;
     }
 
-    public void setTipo(String tipo) {
+    public void setTipo(TipoMovimentacao tipo) {
         this.tipo = tipo;
     }
 
