@@ -188,4 +188,108 @@ class PecaServiceTest {
         }
     }
 
+    @Nested
+    @DisplayName("Método Cadastrar Peça")
+    class Cadastrar {
+
+        @Test
+        @DisplayName("Deve cadastrar Peca com sucesso")
+        void deveCadastrarPecaComSucesso() {
+
+            Peca peca = new Peca();
+            peca.setNome("Peca X");
+            peca.setDescricao("Peca x teste");
+            peca.setCategoria("Brocas");
+            peca.setValor(10.0);
+            peca.setLimiteEstoque(10);
+            peca.setItemAtivo(true);
+
+            Peca pecaSalva = new Peca(1, "Peca X", 10.0, "Peca x teste", "Brocas", 10, true);
+
+            Mockito.when(pecaRepository.save(peca)).thenReturn(pecaSalva);
+
+            Peca resultado = pecaService.cadastrarPeca(peca);
+
+            Assertions.assertEquals("Peca X", resultado.getNome());
+            Assertions.assertEquals("Peca x teste", resultado.getDescricao());
+            Assertions.assertEquals("Brocas", resultado.getCategoria());
+            Assertions.assertEquals(10.0, resultado.getValor());
+            Assertions.assertEquals(10, resultado.getLimiteEstoque());
+            Assertions.assertTrue(resultado.getItemAtivo());
+
+            Mockito.verify(pecaRepository, Mockito.times(1)).save(peca);
+            Mockito.verify(estoqueRepository, Mockito.times(1)).save(Mockito.any(Estoque.class));
+        }
+
+        @Test
+        @DisplayName("Deve cadastrar Peca inativa com sucesso")
+        void deveCadastrarPecaInativaComSucesso() {
+
+            Peca peca = new Peca();
+            peca.setNome("Peca Y");
+            peca.setDescricao("Peca y teste");
+            peca.setCategoria("Parafusos");
+            peca.setValor(15.0);
+            peca.setLimiteEstoque(20);
+            peca.setItemAtivo(false);
+
+            Peca pecaSalva = new Peca(2, "Peca Y", 15.0, "Peca y teste", "Parafusos", 20, false);
+
+            Mockito.when(pecaRepository.save(peca)).thenReturn(pecaSalva);
+
+            Peca resultado = pecaService.cadastrarPeca(peca);
+
+            Assertions.assertEquals("Peca Y", resultado.getNome());
+            Assertions.assertEquals(15.0, resultado.getValor());
+            Assertions.assertFalse(resultado.getItemAtivo());
+
+            Mockito.verify(pecaRepository, Mockito.times(1)).save(peca);
+            Mockito.verify(estoqueRepository, Mockito.times(1)).save(Mockito.any(Estoque.class));
+        }
+
+        @Test
+        @DisplayName("Deve lançar exceção quando ocorrer erro ao salvar a peça")
+        void deveLancarExcecaoQuandoFalharAoSalvarPeca() {
+
+            Peca peca = new Peca();
+            peca.setNome("Peca X");
+            peca.setValor(10.0);
+
+            Mockito.when(pecaRepository.save(peca))
+                    .thenThrow(new RuntimeException());
+
+            Assertions.assertThrows(
+                    RuntimeException.class,
+                    () -> pecaService.cadastrarPeca(peca)
+            );
+
+            Mockito.verify(pecaRepository, Mockito.times(1)).save(peca);
+            Mockito.verify(estoqueRepository, Mockito.never()).save(Mockito.any(Estoque.class));
+        }
+
+        @Test
+        @DisplayName("Deve lançar exceção quando ocorrer erro ao criar o estoque")
+        void deveLancarExcecaoQuandoFalharAoCriarEstoque() {
+
+            Peca peca = new Peca();
+            peca.setNome("Peca X");
+            peca.setValor(10.0);
+
+            Peca pecaSalva = new Peca(1, "Peca X", 10.0, "Peca x teste", "Brocas", 10, true);
+
+            Mockito.when(pecaRepository.save(peca)).thenReturn(pecaSalva);
+
+            Mockito.when(estoqueRepository.save(Mockito.any(Estoque.class)))
+                    .thenThrow(new RuntimeException());
+
+            Assertions.assertThrows(
+                    RuntimeException.class,
+                    () -> pecaService.cadastrarPeca(peca)
+            );
+
+            Mockito.verify(pecaRepository, Mockito.times(1)).save(peca);
+            Mockito.verify(estoqueRepository, Mockito.times(1)).save(Mockito.any(Estoque.class));
+        }
+    }
+
 }
