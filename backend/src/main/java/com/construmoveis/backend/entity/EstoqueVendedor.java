@@ -3,6 +3,14 @@ package com.construmoveis.backend.entity;
 import jakarta.persistence.*;
 
 @Entity
+@Table(
+        name = "estoque_vendedor",
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        columnNames = {"fk_idFuncionario", "fk_idPeca"}
+                )
+        }
+)
 public class EstoqueVendedor {
 
     @Id
@@ -11,11 +19,11 @@ public class EstoqueVendedor {
     private Integer id;
 
     @ManyToOne
-    @JoinColumn(name = "fk_id_funcionario")
+    @JoinColumn(name = "fk_idFuncionario")
     private Funcionario funcionario;
 
     @ManyToOne
-    @JoinColumn(name = "fk_id_peca")
+    @JoinColumn(name = "fk_idPeca")
     private Peca peca;
 
     private Integer quantidade;
@@ -23,12 +31,7 @@ public class EstoqueVendedor {
     public EstoqueVendedor() {
     }
 
-    public EstoqueVendedor(
-            Integer id,
-            Funcionario funcionario,
-            Peca peca,
-            Integer quantidade
-    ) {
+    public EstoqueVendedor(Integer id, Funcionario funcionario, Peca peca, Integer quantidade) {
         this.id = id;
         this.funcionario = funcionario;
         this.peca = peca;

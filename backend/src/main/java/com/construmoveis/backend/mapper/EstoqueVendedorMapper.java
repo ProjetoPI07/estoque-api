@@ -1,7 +1,6 @@
 package com.construmoveis.backend.mapper;
 
 import com.construmoveis.backend.dto.estoquevendedor.EstoqueVendedorResponse;
-import com.construmoveis.backend.dto.estoquevendedor.EstoqueVendedorResponse;
 import com.construmoveis.backend.entity.EstoqueVendedor;
 
 public class EstoqueVendedorMapper {

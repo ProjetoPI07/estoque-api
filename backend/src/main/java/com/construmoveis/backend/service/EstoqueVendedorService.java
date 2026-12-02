@@ -1,4 +1,5 @@
 package com.construmoveis.backend.service;
+
 import com.construmoveis.backend.dto.estoquevendedor.EstoqueVendedorRequest;
 import com.construmoveis.backend.dto.estoquevendedor.EstoqueVendedorResponse;
 import com.construmoveis.backend.entity.Estoque;
@@ -9,6 +10,7 @@ import com.construmoveis.backend.exception.EstoqueInsuficienteException;
 import com.construmoveis.backend.exception.EstoqueNaoEncontradoException;
 import com.construmoveis.backend.exception.FuncionarioNaoExiste;
 import com.construmoveis.backend.exception.PecaNaoExisteException;
+import com.construmoveis.backend.exception.QuantidadeInvalidaException;
 import com.construmoveis.backend.mapper.EstoqueVendedorMapper;
 import com.construmoveis.backend.repository.EstoqueRepository;
 import com.construmoveis.backend.repository.EstoqueVendedorRepository;
@@ -45,7 +47,9 @@ public class EstoqueVendedorService {
     public EstoqueVendedorResponse solicitarPecas(
             EstoqueVendedorRequest dto
     ) {
-
+        if (dto.getQuantidade() == null || dto.getQuantidade() <= 0) {
+            throw new QuantidadeInvalidaException();
+        }
         Optional<Funcionario> funcionarioOptional =
                 funcionarioRepository.findById(dto.getFuncionarioId());
 
@@ -54,7 +58,6 @@ public class EstoqueVendedorService {
         }
 
         Funcionario funcionario = funcionarioOptional.get();
-
         Optional<Peca> pecaOptional =
                 pecaRepository.findById(dto.getPecaId());
 
@@ -64,8 +67,7 @@ public class EstoqueVendedorService {
 
         Peca peca = pecaOptional.get();
 
-        Optional<Estoque> estoqueOptional =
-                estoqueRepository.findByPeca_Id(peca.getId());
+        Optional<Estoque> estoqueOptional = estoqueRepository.findByPeca_Id(peca.getId());
 
         if (estoqueOptional.isEmpty()) {
             throw new EstoqueNaoEncontradoException();
@@ -83,21 +85,16 @@ public class EstoqueVendedorService {
                                 funcionario.getId(),
                                 peca.getId()
                         );
-
         EstoqueVendedor estoqueVendedor;
 
         if (estoqueVendedorOptional.isPresent()) {
-
             estoqueVendedor = estoqueVendedorOptional.get();
-
             estoqueVendedor.setQuantidade(
                     estoqueVendedor.getQuantidade() + dto.getQuantidade()
             );
 
         } else {
-
             estoqueVendedor = new EstoqueVendedor();
-
             estoqueVendedor.setFuncionario(funcionario);
             estoqueVendedor.setPeca(peca);
             estoqueVendedor.setQuantidade(dto.getQuantidade());
@@ -108,9 +105,7 @@ public class EstoqueVendedorService {
         );
 
         estoqueRepository.save(estoqueCentral);
-
         estoqueVendedorRepository.save(estoqueVendedor);
-
         return EstoqueVendedorMapper.toResponseDTO(estoqueVendedor);
     }
 
@@ -120,15 +115,12 @@ public class EstoqueVendedorService {
 
         List<EstoqueVendedor> estoques =
                 estoqueVendedorRepository.findByFuncionario_Id(funcionarioId);
-
         List<EstoqueVendedorResponse> respostas = new ArrayList<>();
-
         for (EstoqueVendedor estoque : estoques) {
             respostas.add(
                     EstoqueVendedorMapper.toResponseDTO(estoque)
             );
         }
-
         return respostas;
     }
 }

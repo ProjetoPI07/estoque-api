@@ -1,4 +1,3 @@
-
 package com.construmoveis.backend.repository;
 
 import com.construmoveis.backend.entity.EstoqueVendedor;
