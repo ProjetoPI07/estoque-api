@@ -11,7 +11,6 @@ import com.construmoveis.backend.exception.FuncionarioNaoExiste;
 import com.construmoveis.backend.exception.PedidoNaoExisteException;
 import com.construmoveis.backend.exception.ClienteNaoExisteException;
 
-
 import com.construmoveis.backend.mapper.PedidoMapper;
 
 import com.construmoveis.backend.repository.PedidoRepository;
@@ -42,7 +41,6 @@ public class PedidoService {
         this.funcionarioRepository = funcionarioRepository;
     }
 
-    // Cadastrar pedido
     @Transactional
     public PedidoResponse cadastrar(
             PedidoRequest dto,

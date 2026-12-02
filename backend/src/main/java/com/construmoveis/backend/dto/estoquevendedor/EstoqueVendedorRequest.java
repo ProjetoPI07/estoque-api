@@ -6,9 +6,11 @@ import jakarta.validation.constraints.Positive;
 public class EstoqueVendedorRequest {
 
     @NotNull
+    @Positive
     private Integer funcionarioId;
 
     @NotNull
+    @Positive
     private Integer pecaId;
 
     @NotNull
