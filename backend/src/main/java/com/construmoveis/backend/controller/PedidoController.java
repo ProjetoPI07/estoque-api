@@ -60,7 +60,7 @@ public class PedidoController {
     public ResponseEntity<PedidoResponse> cadastrar(
 
             @Parameter(description = "Identificador do cliente", example = "1")
-            @RequestParam Long
+            @RequestParam Integer
 
                     idCliente,
 
@@ -113,7 +113,7 @@ public class PedidoController {
             @PathVariable Integer id,
 
             @Parameter(description = "Identificador do cliente", example = "1")
-            @RequestParam Long idCliente,
+            @RequestParam Integer idCliente,
 
             @Parameter(description = "Identificador do funcionário", example = "2")
             @RequestParam Integer idFuncionario,
