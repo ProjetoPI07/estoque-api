@@ -44,7 +44,7 @@ public class PedidoService {
     @Transactional
     public PedidoResponse cadastrar(
             PedidoRequest dto,
-            Long idCliente,
+            Integer idCliente,
             Integer idFuncionario
     ) {
 
@@ -97,7 +97,7 @@ public class PedidoService {
     public PedidoResponse atualizar(
             Integer id,
             PedidoRequest dto,
-            Long idCliente,
+            Integer idCliente,
             Integer idFuncionario
     ) {
 

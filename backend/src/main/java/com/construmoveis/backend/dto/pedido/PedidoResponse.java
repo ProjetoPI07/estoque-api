@@ -8,7 +8,7 @@ public class PedidoResponse {
     private LocalDateTime dataPedido;
     private Double desconto;
     private Double valorTotal;
-    private Long idCliente;
+    private Integer idCliente;
     private Integer idFuncionario;
 
     public Integer getId() {
@@ -43,11 +43,11 @@ public class PedidoResponse {
         this.valorTotal = valorTotal;
     }
 
-    public Long getIdCliente() {
+    public Integer getIdCliente() {
         return idCliente;
     }
 
-    public void setIdCliente(Long idCliente) {
+    public void setIdCliente(Integer idCliente) {
         this.idCliente = idCliente;
     }
 
