@@ -1,4 +1,3 @@
-
 package com.construmoveis.backend.mapper;
 
 import com.construmoveis.backend.dto.pedido.PedidoRequest;
@@ -30,13 +29,13 @@ public class PedidoMapper {
 
         PedidoResponse response = new PedidoResponse();
 
-        response.setId(Math.toIntExact(pedido.getId()));
+        response.setId(pedido.getId());
         response.setDataPedido(pedido.getDataPedido());
         response.setDesconto(pedido.getDesconto());
         response.setValorTotal(pedido.getValorTotal());
 
         if (pedido.getCliente() != null) {
-            response.setIdCliente(Math.toIntExact(pedido.getCliente().getId()));
+            response.setIdCliente(pedido.getCliente().getId());
         }
 
         if (pedido.getFuncionario() != null) {
