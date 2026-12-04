@@ -1,6 +1,6 @@
 package com.construmoveis.backend.service;
 
-import com.construmoveis.backend.dto.FuncionarioDetalhesDTO;
+import com.construmoveis.backend.dto.funcionario.FuncionarioDetalhesDTO;
 import com.construmoveis.backend.entity.Funcionario;
 import com.construmoveis.backend.exception.FuncionarioNaoExiste;
 import com.construmoveis.backend.repository.FuncionarioRepository;
