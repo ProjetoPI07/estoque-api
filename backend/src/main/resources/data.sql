@@ -8,5 +8,7 @@ INSERT INTO peca
 ('Fresa 8 × 38 – Reengrosso sanduíche', 35.00,'Fresa de 8 × 38 mm indicada para operações de reengrosso em materiais e painéis do tipo sanduíche, auxiliando na obtenção das dimensões desejadas.',8, true),
 ('Fresa 6 × 3 – Compression', 27.50,'Fresa de compressão com dimensões de 6 × 3 mm, indicada para operações de corte que buscam bom acabamento nas faces superior e inferior do material.',12, true);
 
+/*
 INSERT INTO funcionario (nome, cpf, email, telefone, regiao, cargo, senha, ativo) VALUES (
 'Davi', '000.000.000-00', 'davi@construmoveis.com', '11987654321', 'Centro','Administrador','$2a$10$U0CbQR2XbNnfsWey2x7tqOYdAfDvRNsHNIIr5IlfsAx1qXj.soCMW',TRUE);
+ */
