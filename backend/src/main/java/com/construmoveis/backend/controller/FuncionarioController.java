@@ -1,7 +1,7 @@
 package com.construmoveis.backend.controller;
 
-import com.construmoveis.backend.dto.*;
-import com.construmoveis.backend.dto.funcionario.FuncionarioResponseDTO;
+
+import com.construmoveis.backend.dto.funcionario.*;
 import com.construmoveis.backend.entity.Funcionario;
 import com.construmoveis.backend.mapper.FuncionarioMapper;
 import com.construmoveis.backend.service.FuncionarioService;

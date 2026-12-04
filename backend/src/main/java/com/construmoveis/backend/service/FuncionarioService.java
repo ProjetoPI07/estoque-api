@@ -1,9 +1,9 @@
 package com.construmoveis.backend.service;
 
 import com.construmoveis.backend.config.GerenciadorTokenJwt;
-import com.construmoveis.backend.dto.FuncionarioLoginDTO;
-import com.construmoveis.backend.dto.FuncionarioPatchDTO;
-import com.construmoveis.backend.dto.FuncionarioTokenDTO;
+import com.construmoveis.backend.dto.funcionario.FuncionarioLoginDTO;
+import com.construmoveis.backend.dto.funcionario.FuncionarioPatchDTO;
+import com.construmoveis.backend.dto.funcionario.FuncionarioTokenDTO;
 import com.construmoveis.backend.entity.Funcionario;
 import com.construmoveis.backend.exception.FuncionarioNaoExiste;
 import com.construmoveis.backend.repository.FuncionarioRepository;
