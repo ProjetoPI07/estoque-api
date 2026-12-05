@@ -292,11 +292,6 @@ class ItemPedidoServiceTest {
         @Test
         @DisplayName("Deve validar quantidade nula, zero ou negativa na atualização")
         void deveValidarQuantidadeAtualizacao() {
-            ItemPedido itemExistente = new ItemPedido();
-            itemExistente.setId(ID_ITEM);
-            Mockito.when(itemPedidoRepository.findById(ID_ITEM)).thenReturn(Optional.of(itemExistente));
-            Mockito.when(pedidoRepository.findById(ID_PEDIDO)).thenReturn(Optional.of(pedido));
-            Mockito.when(pecaRepository.findById(ID_PECA)).thenReturn(Optional.of(peca));
 
             request.setQuantidade(null);
             assertThrows(IllegalArgumentException.class, () -> itemPedidoService.atualizar(ID_ITEM, request, ID_PEDIDO, ID_PECA));
