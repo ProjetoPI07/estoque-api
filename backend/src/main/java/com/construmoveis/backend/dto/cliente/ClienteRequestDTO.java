@@ -23,7 +23,7 @@ public class ClienteRequestDTO {
     @NotBlank(message = "O telefone é obrigatório")
     private String telefone;
 
-    public ClienteRequestDTO(String nome, String email, String telefone) {
+    public ClienteRequestDTO() {
         this.nome = nome;
         this.email = email;
         this.telefone = telefone;
